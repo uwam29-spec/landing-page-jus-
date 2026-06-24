@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Wahjoe Jus 'n Burger — Warung Jus & Burger</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <div class="brand">
+        <div class="logo-mark">WJ</div>
+        <div class="brand-text">
+          <div class="brand-name">Wahjoe</div>
+          <div class="brand-sub">Jus 'n Burger</div>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="#hero">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#why">Kenapa Kami</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+
+      <div class="actions">
+        <button class="btn ghost" onclick="scrollToMenu()">Lihat Menu</button>
+        <button class="btn" onclick="openCartModal()">Pesan</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="hero" class="hero">
+      <div class="hero-left">
+        <h1>Segar & Lezat — Wahjoe Jus 'n Burger</h1>
+        <p class="lead">Minuman segar, burger gurih, dan roti bakar manis. Disajikan cepat, harga terjangkau.</p>
+
+        <div class="quick-cta">
+          <button class="btn" onclick="scrollToMenu()">Pesan Sekarang</button>
+          <button class="btn ghost" onclick="openWhatsApp()">Chat WhatsApp</button>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <div class="meta">
+          <div><strong>Jam Buka</strong></div>
+          <div>07:00 - 20:00</div>
+        </div>
+        <div class="meta">
+          <div><strong>Kontak</strong></div>
+          <div>0898-8835-226</div>
+        </div>
+        <div class="meta">
+          <div><strong>Alamat</strong></div>
+          <div>Jl. Raya Pekayon No.36 RT.007 RW.001, Jaka Setia, Bekasi Selatan, Bekasi</div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="menu" class="menu-section">
+      <div class="section-head">
+        <h2>Menu Kami</h2>
+        <div class="filters">
+          <button class="btn ghost" onclick="filterCategory('all')">Semua</button>
+          <button class="btn ghost" onclick="filterCategory('jus')">Jus & Minuman</button>
+          <button class="btn ghost" onclick="filterCategory('burger')">Burger</button>
+          <button class="btn ghost" onclick="filterCategory('roti')">Roti Bakar</button>
+        </div>
+      </div>
+
+      <div id="productGrid" class="product-grid" aria-live="polite">
+        <!-- Produk dirender dari script.js -->
+      </div>
+    </section>
+
+    <section id="why" class="why">
+      <h2>Kenapa Pilih Wahjoe</h2>
+      <div class="why-grid">
+        <div class="why-card">Bahan Segar<br><small>Buah & bahan dipilih setiap hari</small></div>
+        <div class="why-card">Harga Terjangkau<br><small>Menu untuk semua kalangan</small></div>
+        <div class="why-card">Pelayanan Cepat<br><small>Antar / take-away tersedia</small></div>
+        <div class="why-card">Kemasan Aman<br><small>Rapi dan aman untuk delivery</small></div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div>
+        <strong>Siap memesan?</strong>
+        <div class="muted">Pesan online dan kami akan konfirmasi lewat WhatsApp.</div>
+      </div>
+      <div>
+        <button class="btn" onclick="scrollToMenu()">Pesan Online</button>
+        <button class="btn ghost" onclick="openWhatsApp()">WhatsApp</button>
+      </div>
+    </section>
+
+    <section id="kontak" class="contact">
+      <footer>
+        <div class="footer-grid">
+          <div>
+            <h3>Wahjoe Jus 'n Burger</h3>
+            <p class="muted">Warung jus buah segar, burger, dan roti bakar.</p>
+            <p><strong>Alamat:</strong> Jl. Raya Pekayon No.36 RT.007 RW.001, Jaka Setia, Bekasi Selatan, Kota Bekasi, Jawa Barat</p>
+            <p><strong>Jam Buka:</strong> 07:00 - 20:00</p>
+            <p><strong>No. Kontak:</strong> <a href="tel:08988835226">0898-8835-226</a></p>
+          </div>
+
+          <div>
+            <h4>Navigasi</h4>
+            <p><a href="#menu">Menu</a></p>
+            <p><a href="#why">Kenapa Kami</a></p>
+            <p><a href="#kontak">Kontak</a></p>
+          </div>
+
+          <div>
+            <h4>Metode Pemesanan</h4>
+            <p class="muted">Pesan via WhatsApp — kami akan konfirmasi detail pesanan.</p>
+            <p><button class="btn" onclick="openWhatsApp()">Chat WhatsApp</button></p>
+          </div>
+        </div>
+
+        <div class="copyright">© <span id="year"></span> Wahjoe Jus 'n Burger. All rights reserved.</div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Cart bar -->
+  <div id="cartBar" class="cart-bar" aria-hidden="true">
+    <div class="cart-info">
+      <div class="pill" id="cartCount">0</div>
+      <div>
+        <div id="cartSummary">Belum ada pesanan</div>
+        <div class="muted" id="cartTotalTxt">Rp 0</div>
+      </div>
+    </div>
+    <div class="cart-actions">
+      <button class="btn ghost" onclick="clearCart()">Kosongkan</button>
+      <button class="btn" onclick="openCartModal()">Lihat Pesanan</button>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="overlay" class="overlay" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Ringkasan Pesanan</h3>
+        <button class="btn ghost" onclick="closeCartModal()">Tutup</button>
+      </div>
+
+      <div id="cartList" class="cart-list"></div>
+
+      <div class="modal-total">
+        <div><strong>Total</strong></div>
+        <div id="modalTotal" class="price">Rp 0</div>
+      </div>
+
+      <hr />
+
+      <div>
+        <h4>Form Pemesanan</h4>
+        <div class="form-row">
+          <input id="custName" placeholder="Nama lengkap" />
+        </div>
+        <div class="form-row">
+          <input id="custWA" placeholder="Nomor WhatsApp (contoh: 08988835226)" />
+        </div>
+        <div class="form-row">
+          <textarea id="custNote" rows="3" placeholder="Catatan (mis. tanpa bawang, tambahan keju)"></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn ghost" onclick="closeCartModal()">Batal</button>
+          <button class="btn" onclick="sendOrder()">Kirim ke WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
